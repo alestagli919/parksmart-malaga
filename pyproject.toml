@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parksmart-malaga"
+version = "1.0.0"
+description = "Asistente inteligente para buscar aparcamiento en Málaga con datos abiertos"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Alejandro Liñán" }]
+dependencies = ["requests>=2.31", "pandas>=2.1", "numpy>=1.26", "pygame>=2.5", "opencv-python>=4.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+parksmart = "parksmart.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["parksmart*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
